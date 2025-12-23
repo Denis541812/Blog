@@ -27,6 +27,7 @@ class CustomUser(AbstractUser):
         return Subscription.objects.get(user=self)
 
 
+
 class Subscription(models.Model):
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, null=True, related_name='subscription')
     followers = models.ManyToManyField(CustomUser, related_name="my_followings", blank=True)

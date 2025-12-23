@@ -9,7 +9,6 @@ async function initCheckToken() {
         }
     })
     if (response.status === 200) {
-        console.log(200)
         return true
     }
     return false

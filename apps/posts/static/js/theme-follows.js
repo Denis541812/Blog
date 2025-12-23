@@ -16,7 +16,6 @@ async function themeFollowFunc(span) {
         })
 
     const response = await request.json()
-    console.log(response.status, response)
 
     if (response.status === 'add') {
         span.style.background = '#E7E8EA'
@@ -52,8 +51,6 @@ async function initThemeFollows() {
                 const status = await window.initCheckToken()
                 if (status) {
                     initThemeFollows()
-                } else {
-                    console.log('error in status process LIKES')
                 }
             }
 

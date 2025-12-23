@@ -8,7 +8,7 @@ from django.core.paginator import Paginator
 from django.shortcuts import render, get_object_or_404
 
 from apps.users.models import Notifications
-from .models import Post, Category
+from .models import Post, Category, SiteError
 from .services import create_post, add_comment
 from ..users.forms import UserLoginForm
 
@@ -39,3 +39,16 @@ def category_page(request, tag):
 
 def post_detail(request, pk):
     return add_comment(request, pk)
+
+def errors_page(request):
+    if request.method == 'POST':
+        title = request.POST.get('title')
+        description = request.POST.get('description')
+
+        SiteError.objects.create(
+            title=title,
+            description=description
+        )
+        return render(request, "posts/bags_and_errors.html")
+    else:
+        return render(request, "posts/bags_and_errors.html")

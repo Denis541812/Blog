@@ -17,10 +17,7 @@ async function userFollows(div) {
     if (response.status === 401 || response.status === 403) {
         const status = await window.initCheckToken()
         if (status) {
-            console.log('load comment')
             userFollows(div)
-        } else {
-            console.log('error in status process comment')
         }
     }
 
@@ -60,10 +57,7 @@ async function initUserFollows() {
         if (response.status === 401 || response.status === 403) {
             const status = await window.initCheckToken()
             if (status) {
-                console.log('load comment')
                 initUserFollows()
-            } else {
-                console.log('error in status process comment')
             }
         }
         const data = await response.json()

@@ -63,3 +63,11 @@ class Category(models.Model):
     @property
     def category(self):
         return Category.objects.get(user=self)
+
+
+class SiteError(models.Model):
+    title = models.CharField(max_length=500)
+    description = models.TextField()
+    status = models.TextField(default="published", choices=[("published", "На рассмотрении"),
+                                                            ("solved", "Решено"),])
+    created_at = models.DateTimeField(auto_now_add=True)

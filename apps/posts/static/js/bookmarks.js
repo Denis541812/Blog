@@ -16,10 +16,7 @@ async function setPostBookmark(element) {
         if (response.status === 401 || response.status === 403) {
             const status = await window.initCheckToken()
             if (status) {
-                console.log('set bookmark')
                 setPostBookmark(element)
-            } else {
-                console.log('error in status process BOOKMARKS')
             }
         }
         const data = await response.json()
@@ -69,10 +66,7 @@ async function setCommentBookmark(element) {
         if (response.status === 401 || response.status === 403) {
             const status = await window.initCheckToken()
             if (status) {
-                console.log('set bookmark')
                 setCommentBookmark(element)
-            } else {
-                console.log('error in status process BOOKMARKS')
             }
         }
         const data = await response.json()
@@ -120,13 +114,10 @@ async function initPostBookmarks() {
                     }
                 });
             const data = await response.json();
-            console.log(data)
             if (response.status === 401 || response.status === 403) {
                 const status = await window.initCheckToken()
                 if (status) {
                     initPostBookmarks()
-                } else {
-                    console.log('error in status process BOOKMARKS')
                 }
             }
 
@@ -175,10 +166,7 @@ async function initCommentBookmarks() {
             if (response.status === 401 || response.status === 403) {
                 const status = await window.initCheckToken()
                 if (status) {
-                    console.log('set bookmark')
                     initCommentBookmarks()
-                } else {
-                    console.log('error in status process BOOKMARKS')
                 }
             }
             const data = await response.json();

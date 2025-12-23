@@ -1053,3 +1053,50 @@ textarea.comment-input:focus {
     background-color: var(--main-color);
     color: white;
 }
+
+.errors-container {
+    width: 680px;
+    height: auto;
+    padding: 25px;
+    background: var(--main-element-background);
+    border: 1px solid var(--main-border);
+    border-radius: 10px;
+}
+
+.errors_form__description {
+    width: auto;
+    height: 50px;
+    padding: 0 15px 0 15px;
+    border: 1px solid var(--main-color);
+    border-radius: 10px;
+}
+
+.errors_form__title {
+    width: auto;
+    height: 30px;
+    padding: 0 15px 0 15px;
+    border: 1px solid var(--main-color);
+    border-radius: 10px;
+}
+
+.error_button {
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    height: 40px;
+    width: 155px;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    padding: 10px;
+    background: var(--main-color);
+}
+
+
+
+.errors-form-wrapper {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    flex-direction: column;
+}

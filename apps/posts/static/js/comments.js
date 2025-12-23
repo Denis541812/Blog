@@ -27,15 +27,11 @@ async function sendComment(div) {
             if (response.status === 401 || response.status === 403) {
                 const status = await window.initCheckToken()
                 if (status) {
-                    console.log('send comment')
                     sendComment(div)
-                } else {
-                    console.log('error in status process comment')
                 }
             }
 
             const data = await response.json()
-            console.log(data)
             const description = data.description.replace(
                 /@(\w+)/g,
                 `<a href="${BASE_URL}/users/$1/" style="color: var(--main-color);">@$1</a>`
@@ -91,10 +87,8 @@ async function sendComment(div) {
 }
 
 async function initLoadComments() {
-    console.log('start')
     if (!nextCommentsPageUrl || isLoadingComments) return;
     isLoadingComments = true
-    console.log(nextCommentsPageUrl)
 
     const response = await fetch(nextCommentsPageUrl, {
         method: 'GET',
@@ -105,14 +99,10 @@ async function initLoadComments() {
     if (response.status === 401 || response.status === 403) {
         const status = await window.initCheckToken()
         if (status) {
-            console.log('load comment')
             initLoadComments()
-        } else {
-            console.log('error in status process comment')
         }
     }
     const data = await response.json()
-    console.log(data)
     nextCommentsPageUrl = data.pages.next
 
     for (let i = 0; i < data.results.length; i++) {
@@ -171,7 +161,6 @@ async function initLoadComments() {
 
 async function initLoadPostComments() {
     if (!nextCommentsPageUrl || isLoadingComments) return;
-    console.log(nextCommentsPageUrl)
     const moreComments = localStorage.getItem('moreComments')
     iSsLoadingComments = true
 
@@ -182,7 +171,6 @@ async function initLoadPostComments() {
         },
     })
     const data = await response.json()
-    console.log(data)
     nextCommentsPageUrl = data.pages.next
 
     for (let i = 0; i < data.results.length; i++) {
@@ -358,26 +346,17 @@ async function commentDelete(span) {
     if (response.status === 401 || response.status === 403) {
         const status = await window.initCheckToken()
         if (status) {
-            console.log('load comment')
             commentDelete(span)
-        } else {
-            console.log('error in status process comment')
         }
     }
-    console.log('commentsCont', commentsCont)
     if (!commentsCont) {
-        console.log('not defined')
         commentsCont = document.querySelector('.profile-header-nav-cont')
     }
-    console.log(commentsCont, '22')
     if (request.status === 204) {
-        console.log(204)
-        console.log(commentsCont)
         const successMessage = document.createElement('div')
         successMessage.innerText = 'Комментарий удален'
         successMessage.style.color = 'var(--main-color)'
         const delComment = document.getElementById(`comment-item-${id}`)
-        console.log(delComment)
         commentsCont.replaceChild(successMessage, delComment)
     }
 }
@@ -405,10 +384,7 @@ async function setCommentLike(div) {
         if (response.status === 401 || response.status === 403) {
             const status = await window.initCheckToken()
             if (status) {
-                console.log('load comment')
                 setCommentLike(div)
-            } else {
-                console.log('error in status process comment')
             }
         }
 
@@ -437,7 +413,6 @@ async function setCommentLike(div) {
 async function initCommentLikes() {
 
     const imgWrapper = document.querySelectorAll(".comment__like-button");
-    console.log(imgWrapper)
     const BASE_URL = window.location.origin
 
     for (const img of imgWrapper) {
@@ -455,10 +430,7 @@ async function initCommentLikes() {
             if (response.status === 401 || response.status === 403) {
                 const status = await window.initCheckToken()
                 if (status) {
-                    console.log('load comment')
                     initCommentLikes()
-                } else {
-                    console.log('error in status process comment')
                 }
             }
             const data = await response.json();

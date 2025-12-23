@@ -15,14 +15,14 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('config/', include('config.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
 from django.conf.urls.static import static
 
 import config
 from apps.users import views
 from apps.users.views import profile_page
 from django.conf import settings
-from apps.posts.views import index, add_post, category_page, post_detail
+from apps.posts.views import index, add_post, category_page, post_detail, errors_page
 
 urlpatterns = [
     path('', index, name='index'),
@@ -31,7 +31,8 @@ urlpatterns = [
     path('settings/', views.profile_settings, name='settings'),
     path("add-post/", add_post, name="add_post"),
     path('ckeditor/', include('ckeditor_uploader.urls')),
-    path("<str:tag>/", category_page, name="category"),
+    re_path(r"^(?!errors/)(?P<tag>[\w-]+)/$", category_page, name="category"),
+    path('errors/', errors_page, name='errors'),
     path("post/<int:pk>/", post_detail, name="post_detail"),
     path('frontend-api/v1/', include('apps.api.v1.frontend_urls')),
     path('api/v1/', include('apps.api.v1.public_urls')),

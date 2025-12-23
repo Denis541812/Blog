@@ -32,8 +32,6 @@ if (sendModer) {
             const status = await window.initCheckToken()
             if (status) {
                 window.location.href = '/'
-            } else {
-                console.log('error in status process comment')
             }
         } else if (response.status === 201) {
             window.location.href = '/'
@@ -91,7 +89,6 @@ function initImageUploader() {
             })
 
             previewImgInput.addEventListener('change', (e) => {
-                console.log('change-1')
                 const file = e.target.files[0]
                 if (!(file.name.endsWith('jpg') || file.name.endsWith('png') || file.name.endsWith('jpeg'))) {
                     imgPreview.removeAttribute('src')
@@ -102,7 +99,6 @@ function initImageUploader() {
             })
 
             dragArea.addEventListener('drop', (e) => {
-                console.log('drop')
                 e.preventDefault()
                 const files = e.dataTransfer.files
                 if (files && files.length > 0) {
@@ -112,7 +108,6 @@ function initImageUploader() {
             })
 
             function handleFile(file) {
-                console.log('handle')
                 if (!(file.name.endsWith('jpg') || file.name.endsWith('png') || file.name.endsWith('jpeg'))) {
                     wrongFormat.classList.remove('wrong-format__message--hidden')
                 } else {
@@ -129,7 +124,6 @@ function initImageUploader() {
 
 
             document.getElementById('dragArea').addEventListener('change', e => {
-                console.log('change')
                 const reader = new FileReader()
                 reader.onload = function(e) {
                     imgPreview.src = e.target.result
@@ -202,8 +196,6 @@ async function setPostLike(div) {
             const status = await window.initCheckToken()
             if (status) {
                 setPostLike(div)
-            } else {
-                console.log('error in status process comment')
             }
         }
         const data = await response.json()
@@ -259,16 +251,13 @@ async function profilePostsFunc() {
 async function getFilterPosts(element) {
     const theme = getThemeFromUrl()
     const filter = postFilter
-    console.log(filter)
     const type = postType
-    console.log(type)
     const params = new URLSearchParams()
     if (theme) params.set('theme', theme)
     if (filter) params.set('filter', filter)
     if (type) params.set('post_type', postType)
 
     nextPostsPageUrl = `${BASE_URL}/frontend-api/v1/posts/get-filter-queryset/?${params.toString()}`
-    console.log(nextPostsPageUrl)
     isLoadingPosts = false;
     postsContainer = document.querySelector('.posts-container')
     localStorage.setItem('isSearchMode', 'false')
@@ -294,7 +283,6 @@ async function initLoadPosts() {
         },
     })
     const data = await response.json()
-    console.log(data)
 
     nextPostsPageUrl = data.pages.next
     if (profileContentContainer) {
@@ -377,7 +365,6 @@ async function initLoadPosts() {
 
 function getThemeFromUrl() {
     const category = decodeURIComponent(window.location.pathname.split('/')[1])
-    console.log(category)
     if (category !== 'users') return category;
 }
 
@@ -386,9 +373,7 @@ async function initScrollForPosts() {
     const filter = postFilter
     const type = postType
     const params = new URLSearchParams()
-    console.log(theme)
-    console.log(filter)
-    console.log(postType)
+
     if (theme) params.set('tag', theme)
     if (filter) params.set('filter', filter)
     if (type) params.set('post_type', postType)
@@ -397,7 +382,6 @@ async function initScrollForPosts() {
 
     nextPostsPageUrl = `${window.BASE_URL}/frontend-api/v1/posts/?${params.toString()}`
     nextCommentsPageUrl = `${BASE_URL}/frontend-api/v1/comments/?post-pk=${postID}`
-    console.log(nextCommentsPageUrl)
 
     postsContainer = document.querySelector('.posts-container')
     localStorage.setItem('isSearchMode', 'false')
@@ -409,7 +393,6 @@ async function initScrollForPosts() {
 
         if (isSearchMode === 'false' && window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
             if (!isLoadingPosts) {
-                console.log(1)
                 await initLoadPosts()
             }
             if (!moreComments && path.startsWith('/post/')) return;
@@ -422,7 +405,6 @@ async function initScrollForPosts() {
 
         }
         if (isSearchMode === 'true' && window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
-            console.log(2)
             await searchPosts()
         }
     })
@@ -446,12 +428,9 @@ async function initPostLikes() {
             const status = await window.initCheckToken()
             if (status) {
                 initPostLikes()
-            } else {
-                console.log('error in status process LIKES')
             }
         }
         const data = await response.json();
-        console.log(data)
         if (data.is_authenticated) {
             if (data.liked) {
                 img.classList.add("like-button--active")

@@ -40,7 +40,6 @@ function profile(username, element=null) {
     window.location.href = `${BASE_URL}/users/${username}/`
     if (element) {
         const profileBookmarks = document.querySelector(`.${element}`)
-        console.log(profileBookmarks)
         profileBookmarks.addEventListener('click', profileBookmarksFunc)
     }
 }
@@ -74,7 +73,6 @@ async function saveProfileData() {
 
     if (!avatar) {
         const avatar = document.querySelector('.profile-image').src
-        console.log(avatar)
         data.append('avatar', avatar)
     } else {
         data.append('avatar', avatar)

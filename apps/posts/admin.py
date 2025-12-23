@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from apps.posts.models import Post, Comment, Category
+from apps.posts.models import Post, Comment, Category, SiteError
 
 
 @admin.register(Post)
@@ -17,6 +17,10 @@ class CommentAdmin(admin.ModelAdmin):
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
 	list_display = ['cat_title', 'image']
+
+@admin.register(SiteError)
+class SiteErrorAdmin(admin.ModelAdmin):
+	list_display = ['title', 'description', 'status']
 
 
 

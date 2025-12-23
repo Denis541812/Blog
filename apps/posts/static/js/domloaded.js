@@ -34,8 +34,6 @@ async function searchPosts() {
 
     const postsContainer = document.querySelector('.posts-container')
 
-    console.log(data)
-
     const oldPosts = document.querySelectorAll('.post')
 
     if (oldPosts) {
